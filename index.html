@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Greatest Blessing ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #0f0003;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 0, 85, 0.22) 0%, rgba(15, 0, 3, 1) 100%);
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+            /* Speed ko random banane ke liye hum JS se duration set karenge */
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 450px;
+            height: 85vh;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* FIXED HEADER: Photo and Wish */
+        .fixed-header {
+            padding: 20px 10px 10px;
+            text-align: center;
+            flex-shrink: 0;
+            z-index: 30;
+            background: linear-gradient(to bottom, rgba(15, 0, 3, 0.5), transparent);
+        }
+
+        .photo-container {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            overflow: hidden;
+            margin: 0 auto 10px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+
+        .instruction {
+            font-size: 0.65rem;
+            color: #ffd700;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        /* SCROLLABLE BODY: Only Paragraph and Shayari */
+        .scroll-window {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+
+        .scroll-content {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 100%;
+            animation: smoothScroll 50s linear infinite;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .scroll-content.paused {
+            animation-play-state: paused !important;
+        }
+
+        @keyframes smoothScroll {
+            0% {
+                top: 100%;
+            }
+
+            100% {
+                top: -250%;
+            }
+        }
+
+        .mega-para {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .shayari-highlight {
+            color: #ffd700;
+            font-size: 1.25rem;
+            display: block;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Countdown Style */
+        #countdownSection {
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 8px;
+            border-radius: 12px;
+            min-width: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .time-box label {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            color: #ffccd5;
+        }
+
+        #birthdayContent {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+    <audio id="bdaySong" loop>
+        <source src="songs.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-overlay"></div>
+    <div class="heart-container" id="petalBox"></div>
+
+    <div class="container">
+
+        <div id="countdownSection">
+            <h1>Waiting for 11th May...</h1>
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span><label>Days</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Hrs</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Min</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Sec</label></div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ffccd5;">Har dharkan mein sirf tumhara naam... ❤️</p>
+        </div>
+
+        <div id="birthdayContent">
+            <div class="fixed-header">
+                <div class="photo-container">
+                    <img src="mine.jpeg" alt="Queen" onerror="this.src='https://via.placeholder.com/200?text=My+Love'">
+                </div>
+                <h1>Happy Birthday, My Queen! 👑</h1>
+                <p class="instruction">(Hold screen to read lovingly ❤️)</p>
+            </div>
+
+            <div class="scroll-window" id="scrollWindow">
+                <div class="scroll-content" id="scrollContent">
+                    <div class="mega-para">
+                        Meri pyaari Wiifu... ❤️ <br><br>
+                        Aaj tumhara birthday hai aur main bas ye batana chahta hoon ki main kitna <span
+                            class="highlight">Khush-Kismat</span> hoon jo tum meri life mein ho! ✨🥰 <br><br>
+                        Tum meri wo khushi ho jo mujhe har mushkil mein hansa deti hai. 💖 Tumhare saath bitaaya har ek
+                        second mere liye kisi 'Award' se kam nahi hai! <br><br>
+
+                        <span class="shayari-highlight">"Tu hi meri subah hai, tu hi meri shaam hai,<br>Mere is dil pe
+                            likha sirf tera hi naam hai."</span>
+
+                        Duniya mein bohot cheezein keemati hain, par tumhari muskurahat se badhkar mere liye kuch bhi
+                        nahi. 👸💫 Main hamesha khuda ka shukriya ada karta hoon ki usne tumhe mere liye banaya.
+                        <br><br>
+
+                        Pata hai, jab tum paas nahi hoti, toh har pal ek intezar (pine) ban jata hai. Tumhari baaton ki
+                        wo goonj, tumhara wo pagalo ki tarah hasna, sab kuch itna yaad aata hai ki dil bas yahi kehta
+                        hai ki kaash har lamha sirf tumhare sath guzre. ♾️❤️ <br><br>
+
+                        <span class="shayari-highlight">"Tere bina zindagi se koi shikwa toh nahi,<br>Magar tere bina
+                            zindagi, zindagi bhi nahi."</span>
+
+                        Tum meri wo taqat ho jo mujhe girne nahi deti, aur mera wo sukoon ho jise main har roz dhoondhta
+                        hoon. Tumhare sapne ab mere sapne hain, aur tumhari khushi meri zindagi ka maqsad ban chuki hai!
+                        🌟🙌 <br><br>
+
+                        Main har roz ye dua karta hoon ki hamari raahein kabhi alag na hon. Main tumhe wo sab kuch dena
+                        chahta hoon jo tumne kabhi socha bhi na ho. Tumhara hona hi mere liye meri sabse badi kamyabi
+                        hai. 🤝🌹 <br><br>
+
+                        <span class="shayari-highlight">"Tujhe paakar saari duniya se kinara kar liya,<br>Maine tujhe hi
+                            apna khuda aur sahara kar liya."</span>
+
+                        Main waada karta hoon ki hamesha tumhara dhaal ban kar khada rahoonga. Tumhe protect karna aur
+                        tumhe har dukh se bachana hi meri sabse badi priority hai. Tumhe kabhi ye mehsoos nahi hone
+                        doonga ki tum akeli ho. 😊💎 <br><br>
+
+                        <span class="shayari-highlight">"Zindagi ki raahon mein bohot se log milte hain,<br>Magar har
+                            koi tumhari tarah khaas nahi hota."</span>
+
+                        Main sach mein duniya ka sabse lucky insaan hoon kyunki mere paas tum jaisi samajhdaar, itni
+                        khoobsurat aur caring partner hai jo mujhe har mod par sambhalti hai. 👸✨ <br><br>
+
+                        <span class="shayari-highlight">"Meri har khushi tere dam se hai,<br>Mera har sukoon tere hi
+                            sang se hai."</span>
+
+                        Birthday par sirf yahi dua hai ki hamara ye bond hamesha aise hi chamakta rahe. Main hamesha
+                        tumhare saath rehna chahta hoon, tumhare har sukh aur dukh mein ek saaye ki tarah. 👫✨ <br><br>
+
+                        Tum meri life ka wo 'Perfect Solution' ho jise main kabhi delete nahi hone doonga. Hamesha saath
+                        rehna, hamesha mujhe guide karte rehna, aur hamesha meri 'Wiifu' ban kar mere dil ko roshan
+                        karte rehna. ✨🏠 <br><br>
+
+                        <span class="shayari-highlight">"Dua hai ki teri har khwahish poori ho,<br>Aur hamara ye pyaar
+                            hamesha barkarar rahe."</span>
+
+                        Happy Birthday to the most amazing woman on this planet! 🎂🎈🎁 <br><br>
+                        Love you to the moon and back, my life! 🌙🚀💖💖💖✨👑🌸💍🔥🍭🧿🎀🎊
+                        <br><br><br>
+                        (You are truly my everything... Today and Always! ❤️)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("May 11, 2026 00:00:00").getTime();
+        const scrollContent = document.getElementById('scrollContent');
+        const scrollWindow = document.getElementById('scrollWindow');
+        const bdaySong = document.getElementById('bdaySong');
+
+        // MUSIC UNLOCK LOGIC (Crucial for Mobile/Chrome)
+        // Jab tak user touch nahi karega, browser music block karega
+        document.body.addEventListener('touchstart', function () {
+            if (bdaySong.paused && document.getElementById("birthdayContent").style.display === "flex") {
+                bdaySong.play();
+            }
+        }, { once: true });
+
+        document.body.addEventListener('click', function () {
+            if (bdaySong.paused && document.getElementById("birthdayContent").style.display === "flex") {
+                bdaySong.play();
+            }
+        }, { once: true });
+
+        // PAUSE LOGIC FOR TEXT
+        const pause = (e) => { e.preventDefault(); scrollContent.classList.add('paused'); };
+        const resume = () => scrollContent.classList.remove('paused');
+
+        scrollWindow.addEventListener('mousedown', pause);
+        scrollWindow.addEventListener('mouseup', resume);
+        scrollWindow.addEventListener('touchstart', pause);
+        scrollWindow.addEventListener('touchend', resume);
+
+        // TIMER LOGIC
+        const x = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdownSection").style.display = "none";
+                document.getElementById("birthdayContent").style.display = "flex";
+
+                // Try to play immediately
+                bdaySong.play().catch(error => {
+                    console.log("Autoplay blocked. Waiting for user interaction.");
+                });
+
+                setInterval(createPetal, 120);
+            }
+        }, 1000);
+
+        function createPetal() {
+            const container = document.getElementById('petalBox');
+            const p = document.createElement('div');
+            p.classList.add('petal');
+
+            // Random icons
+            p.innerHTML = ['❤️', '✨', '💖', '🌸', '👑'][Math.floor(Math.random() * 5)];
+
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 15 + 10) + 'px'; // Size thoda chota rakha hai graceful dikhne ke liye
+
+            // FALL SPEED: Yahan 5 se 8 seconds ke beech random speed rakhi hai (Slow)
+            const fallDuration = Math.random() * 3 + 5;
+            p.style.animationDuration = fallDuration + 's';
+
+            container.appendChild(p);
+
+            // Clean up
+            setTimeout(() => p.remove(), fallDuration * 1000);
+        }
+
+        // SPAWN FREQUENCY: Har 800ms mein ek naya phool aayega (Pehle 400ms tha, toh screen bhari bhari lag rahi hogi)
+        setInterval(createPetal, 800);
+    </script>
+</body>
+
+</html>
